@@ -12,10 +12,23 @@
 html,
 body {
     @apply bg-white dark:bg-gray-950;
+    /* Prevent flash of wrong theme on page load */
+    transition: none !important;
 
     @media (prefers-color-scheme: dark) {
         color-scheme: dark;
     }
+}
+
+/* Ensure smooth theme transitions after initial load */
+html.theme-loaded,
+html.theme-loaded *,
+html.theme-loaded *:before,
+html.theme-loaded *:after {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease !important;
 }
 
 @theme inline {
