@@ -1,4 +1,4 @@
-import { Button } from '~/components/ui/button';
+import { Button } from '~/components/ui/Button';
 
 function Welcome() {
     const handleClick = () => console.log('Clicked');
@@ -9,7 +9,6 @@ function Welcome() {
                 <div className="flex items-center gap-4">
                     <h1 className="text-4xl font-bold text-foreground">Welcome to Your App</h1>
                 </div>
-
                 <div className="flex flex-col items-center gap-4">
                     <p className="text-muted-foreground text-center max-w-md">
                         Your app now supports dark mode! Use the theme toggle above to switch between light, dark, and

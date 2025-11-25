@@ -1,6 +1,8 @@
-import { MonitorCogIcon, MoonIcon, SunIcon } from 'lucide-react';
 import { useMemo } from 'react';
-import { Button } from './button';
+
+import { MonitorCogIcon, MoonIcon, SunIcon } from 'lucide-react';
+
+import { Button } from '../ui/Button';
 
 import { useThemeToggle } from '~/hooks/useThemeToggle';
 
