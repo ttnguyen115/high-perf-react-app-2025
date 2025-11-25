@@ -11,10 +11,7 @@ failOnConsole({
     shouldFailOnLog: false,
     shouldFailOnWarn: false,
     allowMessage: (errorMessage) => {
-        const allowList = [
-            /Error: Not implemented:/,
-            /Warning: Each child in a list should have a unique "key" prop./,
-        ];
+        const allowList = [/Error: Not implemented:/, /Warning: Each child in a list should have a unique "key" prop./];
         return allowList.some((re) => re.test(errorMessage));
     },
 });

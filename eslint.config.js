@@ -36,7 +36,10 @@ export default [
         rules: {
             ...reactHooks.configs.recommended.rules,
             ...tanstackQuery.configs.recommended.rules,
-            'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+            'react-refresh/only-export-components': [
+                'warn',
+                { allowConstantExport: true, allowExportNames: ['loader', 'meta', 'links', 'headers', 'action'] },
+            ],
             'react-hooks/rules-of-hooks': 'error',
             'react-hooks/exhaustive-deps': 'warn',
             'react/react-in-jsx-scope': 'off',

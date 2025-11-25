@@ -1,4 +1,4 @@
-import { useThemeDispatch, useThemeValue } from '~/contexts/themeContext';
+import { useThemeDispatch, useThemeValue } from '~/contexts/ThemeContext';
 
 export function useThemeToggle() {
     const { theme, actualTheme } = useThemeValue();

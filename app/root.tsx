@@ -2,7 +2,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 
 import './app.css';
 
-import { ThemeProvider } from './contexts/themeContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 
 import { getThemeScript } from './lib/themeScript';
 

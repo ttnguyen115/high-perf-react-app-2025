@@ -1,5 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
+/* eslint-disable react-refresh/only-export-components */
+
 type Theme = 'light' | 'dark' | 'system';
 
 type ThemeContextValueType = {
@@ -34,32 +36,20 @@ function setStoredTheme(theme: Theme): void {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [theme, setTheme] = useState<Theme>('system');
-    const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>('light');
-    const [isHydrated, setIsHydrated] = useState(false);
-
-    // Initialize theme from localStorage and system preference
-    useEffect(() => {
-        setTheme(getStoredTheme());
-        setSystemTheme(getSystemTheme());
-        setIsHydrated(true);
-    }, []);
+    const [theme, setTheme] = useState<Theme>(() => getStoredTheme());
+    const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(() => getSystemTheme());
 
     // Listen for system theme changes
     useEffect(() => {
-        if (!isHydrated) return;
-
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const handleChange = () => setSystemTheme(getSystemTheme());
 
         mediaQuery.addEventListener('change', handleChange);
         return () => mediaQuery.removeEventListener('change', handleChange);
-    }, [isHydrated]);
+    }, []);
 
-    // Update theme when it changes (only after hydration to prevent conflicts with SSR script)
+    // Update theme when it changes
     useEffect(() => {
-        if (!isHydrated) return;
-
         setStoredTheme(theme);
 
         const actualTheme = theme === 'system' ? systemTheme : theme;
@@ -71,7 +61,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             root.classList.add(actualTheme);
             root.setAttribute('data-theme', actualTheme);
         }
-    }, [theme, systemTheme, isHydrated]);
+    }, [theme, systemTheme]);
 
     const actualTheme = theme === 'system' ? systemTheme : theme;
 
