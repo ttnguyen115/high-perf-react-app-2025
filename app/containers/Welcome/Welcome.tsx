@@ -1,5 +1,4 @@
 import { Button } from '~/components/ui/button';
-import { ThemeToggle } from '~/components/ui/theme-toggle';
 
 function Welcome() {
     const handleClick = () => console.log('Clicked');
@@ -9,7 +8,6 @@ function Welcome() {
             <div className="flex min-h-svh flex-col items-center justify-center gap-8">
                 <div className="flex items-center gap-4">
                     <h1 className="text-4xl font-bold text-foreground">Welcome to Your App</h1>
-                    <ThemeToggle variant="cycle" />
                 </div>
 
                 <div className="flex flex-col items-center gap-4">

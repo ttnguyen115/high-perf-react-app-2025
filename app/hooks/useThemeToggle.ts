@@ -1,33 +1,34 @@
-import { useTheme } from '~/contexts/themeContext';
+import { useThemeDispatch, useThemeValue } from '~/contexts/themeContext';
 
 export function useThemeToggle() {
-    const { theme, setTheme, actualTheme } = useTheme();
+    const { theme, actualTheme } = useThemeValue();
+    const { handleChangeTheme } = useThemeDispatch();
 
     const toggleTheme = () => {
         if (theme === 'system') {
             // If currently system, switch to opposite of current system theme
-            setTheme(actualTheme === 'light' ? 'dark' : 'light');
+            handleChangeTheme(actualTheme === 'light' ? 'dark' : 'light');
         } else if (theme === 'light') {
-            setTheme('dark');
+            handleChangeTheme('dark');
         } else {
-            setTheme('light');
+            handleChangeTheme('light');
         }
     };
 
     const cycleTheme = () => {
         if (theme === 'light') {
-            setTheme('dark');
+            handleChangeTheme('dark');
         } else if (theme === 'dark') {
-            setTheme('system');
+            handleChangeTheme('system');
         } else {
-            setTheme('light');
+            handleChangeTheme('light');
         }
     };
 
     return {
         theme,
         actualTheme,
-        setTheme,
+        handleChangeTheme,
         toggleTheme,
         cycleTheme,
     };

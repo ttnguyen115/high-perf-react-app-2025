@@ -1,5 +1,5 @@
+import { MonitorCogIcon, MoonIcon, SunIcon } from 'lucide-react';
 import { useMemo } from 'react';
-import { MoonIcon, SunIcon, SystemIcon } from '../svgs';
 import { Button } from './button';
 
 import { useThemeToggle } from '~/hooks/useThemeToggle';
@@ -17,13 +17,13 @@ export function ThemeToggle({ variant = 'toggle', size = 'icon', className }: Th
 
     const icon = useMemo(() => {
         if (variant === 'cycle') {
-            if (theme === 'light') return <SunIcon />;
-            if (theme === 'dark') return <MoonIcon />;
-            return <SystemIcon />;
+            if (theme === 'light') return <SunIcon size={24} />;
+            if (theme === 'dark') return <MoonIcon size={24} />;
+            return <MonitorCogIcon size={24} />;
         }
 
-        return actualTheme === 'light' ? <MoonIcon /> : <SunIcon />;
-    }, []);
+        return actualTheme === 'light' ? <MoonIcon size={24} /> : <SunIcon size={24} />;
+    }, [variant, theme, actualTheme]);
 
     const label = useMemo(() => {
         if (variant === 'cycle') {
@@ -33,7 +33,7 @@ export function ThemeToggle({ variant = 'toggle', size = 'icon', className }: Th
         }
 
         return actualTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
-    }, []);
+    }, [variant, theme, actualTheme]);
 
     return (
         <Button

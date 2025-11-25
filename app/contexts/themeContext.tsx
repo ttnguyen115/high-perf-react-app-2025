@@ -1,14 +1,19 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 type Theme = 'light' | 'dark' | 'system';
 
-type ThemeContextType = {
+type ThemeContextValueType = {
     theme: Theme;
     actualTheme: 'light' | 'dark';
-    setTheme: (theme: Theme) => void;
 };
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+type ThemeContextDispatchType = {
+    handleChangeTheme: (theme: Theme) => void;
+};
+
+const ThemeValueContext = createContext<ThemeContextValueType | undefined>(undefined);
+
+const ThemeDispatchContext = createContext<ThemeContextDispatchType | undefined>(undefined);
 
 function getSystemTheme(): 'light' | 'dark' {
     if (typeof window === 'undefined') return 'light';
@@ -70,20 +75,45 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     const actualTheme = theme === 'system' ? systemTheme : theme;
 
-    const value = {
-        theme,
-        setTheme,
-        actualTheme,
-    };
+    const handleChangeTheme = useCallback((theme: Theme) => setTheme(theme), []);
 
-    return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+    const value = useMemo(
+        () => ({
+            theme,
+            actualTheme,
+        }),
+        [theme, actualTheme],
+    );
+
+    const dispatches = useMemo(
+        () => ({
+            handleChangeTheme,
+        }),
+        [handleChangeTheme],
+    );
+
+    return (
+        <ThemeValueContext.Provider value={value}>
+            <ThemeDispatchContext.Provider value={dispatches}>{children}</ThemeDispatchContext.Provider>
+        </ThemeValueContext.Provider>
+    );
 }
 
-export function useTheme() {
-    const context = useContext(ThemeContext);
+export function useThemeValue() {
+    const context = useContext(ThemeValueContext);
 
     if (context === undefined) {
         throw new Error('useTheme must be used within a ThemeProvider');
+    }
+
+    return context;
+}
+
+export function useThemeDispatch() {
+    const context = useContext(ThemeDispatchContext);
+
+    if (context === undefined) {
+        throw new Error('useThemeDispatch must be used within a ThemeProvider');
     }
 
     return context;

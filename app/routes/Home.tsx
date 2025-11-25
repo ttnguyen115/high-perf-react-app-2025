@@ -2,7 +2,7 @@ import Welcome from '~/containers/Welcome';
 
 import type { Route } from './+types/Home';
 
-export function meta({}: Route.MetaArgs) {
+export function meta(_args: Route.MetaArgs) {
     return [
         {
             title: 'New React Router App',
