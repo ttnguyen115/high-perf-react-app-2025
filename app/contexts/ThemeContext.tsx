@@ -1,7 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-/* eslint-disable react-refresh/only-export-components */
-
 type Theme = 'light' | 'dark' | 'system';
 
 type ThemeContextValueType = {
